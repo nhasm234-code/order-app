@@ -19,7 +19,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
 
-    private static final String STUDENT_ID ="202310547";
+    private static final String STUDENT_ID ="20231047";
 
     @Mock
     PaymentGateway gateway;
