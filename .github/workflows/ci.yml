@@ -38,10 +38,13 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: e2e/package-lock.json
+      - name: Build backend jar
+        working-directory: backend
+        run: mvn -B -DskipTests package
       - name: Start backend
         working-directory: backend
         run: |
-          nohup mvn -B spring-boot:run > ../backend.log 2>&1 &
+          nohup java -jar target/order-app-1.0-SNAPSHOT.jar > ../backend.log 2>&1 &
           for i in $(seq 1 60); do
             if curl -s -o /dev/null http://localhost:8080/; then exit 0; fi
             sleep 2
